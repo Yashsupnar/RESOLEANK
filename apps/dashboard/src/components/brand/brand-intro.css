@@ -1,0 +1,516 @@
+/* =========================================================
+   RESOLEANK BRAND INTRO
+   Responsive layout + measured sidebar docking
+   ========================================================= */
+
+.resoleank-intro-overlay {
+    --intro-blue: #3979ed;
+    --intro-cyan: #00bfe8;
+    --intro-glow-blue: rgba(47, 112, 255, 0.48);
+    --intro-glow-cyan: rgba(0, 190, 230, 0.38);
+
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    background: var(--color-bg-page, #f4f2e9);
+
+    opacity: 1;
+    visibility: visible;
+
+    transition: opacity 450ms ease;
+}
+
+/* Dark theme glow and background. */
+:root[data-theme="dark"] .resoleank-intro-overlay {
+    --intro-blue: #79aaff;
+    --intro-cyan: #55eaff;
+    --intro-glow-blue: rgba(64, 132, 255, 0.64);
+    --intro-glow-cyan: rgba(48, 225, 255, 0.52);
+
+    background: var(--color-bg-page, #10131b);
+}
+
+/* Support systems that use a dark class instead of data-theme. */
+.dark .resoleank-intro-overlay,
+[data-theme="dark"] .resoleank-intro-overlay {
+    --intro-blue: #79aaff;
+    --intro-cyan: #55eaff;
+    --intro-glow-blue: rgba(64, 132, 255, 0.64);
+    --intro-glow-cyan: rgba(48, 225, 255, 0.52);
+
+    background: var(--color-bg-page, #10131b);
+}
+
+
+/* =========================================================
+   MAIN LOGO LOCKUP
+   Its final dimensions and position come from the real sidebar.
+   ========================================================= */
+
+.resoleank-intro-lockup {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: var(--dock-width, min(75vw, 680px));
+    height: var(--dock-height, 44px);
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 12px;
+
+    transform:
+        translate3d(-50%, -50%, 0) scale(var(--start-scale, 3.2));
+
+    transform-origin: center center;
+
+    will-change: transform, filter;
+
+    isolation: isolate;
+}
+
+/* Docking begins only after the real sidebar logo is measured. */
+.resoleank-intro-overlay.is-ready.has-dock-target .resoleank-intro-lockup {
+    animation:
+        resoleank-logo-dock 1.15s cubic-bezier(0.2, 0.78, 0.22, 1) 2.55s forwards;
+}
+
+
+/* =========================================================
+   TRAVELLING GLOW
+   This element is INSIDE the logo lockup, so it travels with it.
+   ========================================================= */
+
+.resoleank-intro-glow {
+    position: absolute;
+
+    inset: -65% -30%;
+
+    z-index: 0;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(ellipse at 35% 50%,
+            var(--intro-glow-blue) 0%,
+            transparent 55%),
+        radial-gradient(ellipse at 70% 50%,
+            var(--intro-glow-cyan) 0%,
+            transparent 58%);
+
+    filter: blur(25px);
+
+    opacity: 0;
+
+    transform: scale(0.65);
+
+    pointer-events: none;
+
+    animation:
+        resoleank-glow-appear 900ms ease-out 1.45s forwards,
+        resoleank-glow-pulse 1.6s ease-in-out 2.35s infinite alternate;
+}
+
+
+/* Additional glow on the complete logo. */
+.resoleank-intro-lockup {
+    filter:
+        drop-shadow(0 0 7px rgba(45, 112, 255, 0.60)) drop-shadow(0 0 16px rgba(0, 190, 230, 0.42));
+}
+
+:root[data-theme="dark"] .resoleank-intro-lockup {
+    filter:
+        drop-shadow(0 0 9px rgba(81, 151, 255, 0.85)) drop-shadow(0 0 22px rgba(58, 225, 255, 0.62));
+}
+
+
+/* =========================================================
+   LOGO SYMBOL
+   ========================================================= */
+
+.resoleank-intro-symbol {
+    position: relative;
+    z-index: 2;
+
+    width: 36px;
+    height: 36px;
+
+    flex: 0 0 36px;
+
+    overflow: visible;
+}
+
+.intro-symbol-half {
+    position: absolute;
+    top: 0;
+
+    width: 50%;
+    height: 100%;
+
+    overflow: hidden;
+
+    opacity: 0;
+}
+
+.intro-symbol-left {
+    left: 0;
+
+    transform: translateX(-24px) rotate(-7deg);
+}
+
+.intro-symbol-right {
+    right: 0;
+
+    transform: translateX(24px) rotate(7deg);
+}
+
+.intro-symbol-half img {
+    position: absolute;
+    top: 0;
+
+    width: 200%;
+    height: 100%;
+
+    max-width: none;
+
+    object-fit: contain;
+}
+
+.intro-symbol-left img {
+    left: 0;
+}
+
+.intro-symbol-right img {
+    right: 0;
+}
+
+/* Left and right halves meet in the centre. */
+.resoleank-intro-overlay.is-ready .intro-symbol-left {
+    animation:
+        resoleank-symbol-left 850ms cubic-bezier(0.18, 0.8, 0.25, 1) 650ms forwards;
+}
+
+.resoleank-intro-overlay.is-ready .intro-symbol-right {
+    animation:
+        resoleank-symbol-right 850ms cubic-bezier(0.18, 0.8, 0.25, 1) 650ms forwards;
+}
+
+
+/* =========================================================
+   WORDMARK
+   ========================================================= */
+
+.resoleank-intro-copy {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    line-height: 1.15;
+}
+
+.resoleank-intro-wordmark {
+    display: flex;
+    align-items: center;
+
+    gap: 0;
+
+    white-space: nowrap;
+
+    font-family:
+        var(--font-display),
+        Inter,
+        sans-serif;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    letter-spacing: 0.04em;
+    line-height: 1.15;
+}
+
+.intro-word-reso {
+    color: var(--color-text-primary, #171b24);
+
+    opacity: 0;
+
+    transform: translateX(-55px);
+}
+
+.intro-word-leank {
+    color: #16aeca;
+
+    opacity: 0;
+
+    transform: translateX(55px);
+}
+
+:root[data-theme="dark"] .intro-word-leank {
+    color: #51d8f2;
+}
+
+/* RESO enters from the left. */
+.resoleank-intro-overlay.is-ready .intro-word-reso {
+    animation:
+        resoleank-word-reso 850ms cubic-bezier(0.18, 0.8, 0.25, 1) 150ms forwards;
+}
+
+/* LEANK enters from the right. */
+.resoleank-intro-overlay.is-ready .intro-word-leank {
+    animation:
+        resoleank-word-leank 850ms cubic-bezier(0.18, 0.8, 0.25, 1) 150ms forwards;
+}
+
+
+/* =========================================================
+   TAGLINE
+   ========================================================= */
+
+.resoleank-intro-tagline {
+    margin-top: 2px;
+
+    font-family:
+        var(--font-sans),
+        Inter,
+        sans-serif;
+
+    font-size: 9px;
+    font-weight: 600;
+
+    letter-spacing: 0.045em;
+    line-height: 1.2;
+
+    color: var(--color-text-secondary, #596273);
+
+    opacity: 0;
+
+    transform: translateY(7px);
+
+    white-space: nowrap;
+}
+
+.resoleank-intro-overlay.is-ready .resoleank-intro-tagline {
+    animation:
+        resoleank-tagline-appear 650ms ease-out 1.05s forwards;
+}
+
+
+/* =========================================================
+   DOCKING ANIMATION
+   The measured position is the exact centre of .brand-link.
+   ========================================================= */
+
+@keyframes resoleank-logo-dock {
+    from {
+        transform:
+            translate3d(-50%, -50%, 0) scale(var(--start-scale, 3.2));
+    }
+
+    to {
+        transform:
+            translate3d(calc(-50% + var(--dock-x, 0px)),
+                calc(-50% + var(--dock-y, 0px)),
+                0) scale(1);
+    }
+}
+
+
+/* =========================================================
+   WORDMARK ANIMATIONS
+   ========================================================= */
+
+@keyframes resoleank-word-reso {
+    0% {
+        opacity: 0;
+        transform: translateX(-55px);
+    }
+
+    70% {
+        opacity: 1;
+        transform: translateX(5px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes resoleank-word-leank {
+    0% {
+        opacity: 0;
+        transform: translateX(55px);
+    }
+
+    70% {
+        opacity: 1;
+        transform: translateX(-5px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+/* =========================================================
+   SYMBOL ANIMATIONS
+   ========================================================= */
+
+@keyframes resoleank-symbol-left {
+    0% {
+        opacity: 0;
+        transform: translateX(-24px) rotate(-7deg);
+    }
+
+    70% {
+        opacity: 1;
+        transform: translateX(3px) rotate(2deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0) rotate(0);
+    }
+}
+
+@keyframes resoleank-symbol-right {
+    0% {
+        opacity: 0;
+        transform: translateX(24px) rotate(7deg);
+    }
+
+    70% {
+        opacity: 1;
+        transform: translateX(-3px) rotate(-2deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0) rotate(0);
+    }
+}
+
+
+/* =========================================================
+   GLOW ANIMATIONS
+   ========================================================= */
+
+@keyframes resoleank-glow-appear {
+    0% {
+        opacity: 0;
+        transform: scale(0.65);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes resoleank-glow-pulse {
+    from {
+        opacity: 0.72;
+        transform: scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.12);
+    }
+}
+
+
+/* =========================================================
+   TAGLINE ANIMATION
+   ========================================================= */
+
+@keyframes resoleank-tagline-appear {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   ORIGINAL SIDEBAR LOGO
+   Hide it temporarily, without changing its layout.
+   ========================================================= */
+
+.brand-link.resoleank-intro-target-hidden {
+    visibility: hidden !important;
+}
+
+
+/* =========================================================
+   OVERLAY EXIT
+   ========================================================= */
+
+.resoleank-intro-overlay.is-exiting {
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   RESPONSIVE DISPLAY SUPPORT
+   ========================================================= */
+
+@media (max-width: 600px) {
+    .resoleank-intro-lockup {
+        gap: 9px;
+    }
+
+    .resoleank-intro-symbol {
+        width: 34px;
+        height: 34px;
+        flex-basis: 34px;
+    }
+
+    .resoleank-intro-wordmark {
+        font-size: 15px;
+    }
+
+    .resoleank-intro-tagline {
+        font-size: 8px;
+    }
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .resoleank-intro-overlay,
+    .resoleank-intro-overlay * {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .resoleank-intro-overlay {
+        opacity: 1;
+    }
+}

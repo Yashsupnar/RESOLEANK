@@ -1,0 +1,283 @@
+/* =========================================
+   RESOLEANK AUTHENTICATION PAGE
+========================================= */
+
+.resoleank-auth-page {
+    min-height: 100vh;
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px;
+    background: var(--color-bg-page);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+}
+
+/* =========================================
+   LOGIN CARD
+========================================= */
+
+.resoleank-auth-card {
+    width: 100%;
+    max-width: 440px;
+    box-sizing: border-box;
+    padding: 36px;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: 18px;
+    box-shadow: var(--shadow-md);
+}
+
+/* =========================================
+   OFFICIAL RESOLEANK BRANDING
+========================================= */
+
+.resoleank-auth-brand {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.resoleank-auth-brand .resoleank-sidebar-brand {
+    width: 100%;
+    height: auto;
+    min-height: 65px;
+    padding: 0;
+    gap: 15px;
+}
+
+.resoleank-auth-brand .resoleank-sidebar-brand__symbol {
+    width: 55px;
+    height: 60px;
+    flex-shrink: 0;
+    border-radius: 11px;
+}
+
+.resoleank-auth-brand .resoleank-sidebar-brand__wordmark {
+    font-size: 23px;
+    letter-spacing: -0.8px;
+}
+
+.resoleank-auth-brand .resoleank-sidebar-brand__tagline {
+    font-size: 8px;
+    letter-spacing: 0.55px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   LOGIN HEADING
+========================================= */
+
+.resoleank-auth-heading {
+    margin-bottom: 28px;
+}
+
+.resoleank-auth-heading h2 {
+    margin: 0;
+    color: var(--color-text-primary);
+    font-family: var(--font-display);
+    font-size: 27px;
+    font-weight: 600;
+    letter-spacing: -0.7px;
+}
+
+.resoleank-auth-heading p {
+    margin: 8px 0 0;
+    color: var(--color-text-secondary);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   LOGIN FORM
+========================================= */
+
+.resoleank-auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.resoleank-auth-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.resoleank-auth-field label {
+    color: var(--color-text-primary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* =========================================
+   INPUT FIELDS
+========================================= */
+
+.resoleank-auth-field input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 14px 15px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: var(--color-bg-surface);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.resoleank-auth-field input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+.resoleank-auth-field input::placeholder {
+    color: var(--color-text-muted);
+}
+
+/* =========================================
+   PASSWORD VISIBILITY BUTTON
+========================================= */
+
+.resoleank-password-input-wrap {
+    position: relative;
+    width: 100%;
+}
+
+.resoleank-password-input-wrap input {
+    padding-right: 48px;
+}
+
+.resoleank-password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 150ms ease, color 150ms ease;
+}
+
+.resoleank-password-toggle:hover {
+    background: var(--color-bg-hover);
+    color: var(--color-primary);
+}
+
+.resoleank-password-toggle:active {
+    color: var(--color-primary-dark);
+    background: var(--color-primary-soft);
+}
+
+.resoleank-password-toggle:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* =========================================
+   SIGN-IN BUTTON
+========================================= */
+
+.resoleank-auth-submit {
+    width: 100%;
+    min-height: 49px;
+    box-sizing: border-box;
+    padding: 13px 16px;
+    margin-top: 3px;
+    border: none;
+    border-radius: 10px;
+    background: var(--color-primary);
+    color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 180ms ease, transform 180ms ease;
+}
+
+.resoleank-auth-submit:hover:not(:disabled) {
+    background: var(--color-primary-dark);
+}
+
+.resoleank-auth-submit:active:not(:disabled) {
+    transform: scale(0.99);
+}
+
+.resoleank-auth-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   ERROR MESSAGE
+========================================= */
+
+.resoleank-auth-error {
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--color-critical-border);
+    border-radius: 9px;
+    background: var(--color-critical-soft);
+    color: var(--color-critical-dark);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.resoleank-auth-footer {
+    margin: 27px 0 0;
+    padding-top: 19px;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+.resoleank-auth-muted {
+    color: var(--color-text-secondary);
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 480px) {
+    .resoleank-auth-page {
+        padding: 20px 14px;
+    }
+
+    .resoleank-auth-card {
+        padding: 27px 22px;
+    }
+
+    .resoleank-auth-brand .resoleank-sidebar-brand__symbol {
+        width: 49px;
+        height: 54px;
+    }
+
+    .resoleank-auth-brand .resoleank-sidebar-brand__wordmark {
+        font-size: 21px;
+    }
+}

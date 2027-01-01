@@ -1,0 +1,182 @@
+/* ============================================
+   RESOLEANK DESIGN SYSTEM
+   Cobalt Blue + Cream White + Charcoal
+============================================ */
+
+
+/* ============================================
+   LIGHT MODE — WARM CREAM
+============================================ */
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* Core surfaces */
+  --color-bg-surface: #F4F2E9;
+  --color-bg-page: #F4F2E9;
+  --color-bg-card: #FFFDF7;
+  --color-bg-subtle: #EBEFF7;
+  --color-bg-hover: #E5EAF5;
+
+  /* Brand — Cobalt Blue */
+  --color-primary: #667FBF;
+  --color-primary-dark: #4E659F;
+  --color-primary-soft: #E9EDF7;
+  --color-primary-border: #CBD4E9;
+
+  /* Information */
+  --color-info: #5D85C6;
+  --color-info-soft: #EAF0FA;
+  --color-info-border: #C5D3EC;
+
+  /* Warning — retain amber meaning */
+  --color-warning: #E6AE42;
+  --color-warning-dark: #976516;
+  --color-warning-soft: #FBF3DF;
+  --color-warning-border: #EED79F;
+
+  /* Critical — retain red meaning */
+  --color-critical: #DD5863;
+  --color-critical-dark: #B42330;
+  --color-critical-soft: #FBEAEC;
+  --color-critical-border: #F0C0C4;
+
+  /* Normal / neutral status */
+  --color-success: #16A887;
+  --color-neutral-soft: #EEF0F3;
+  --color-neutral-text: #596273;
+
+  /* Typography */
+  --color-text-primary: #171B24;
+  --color-text-secondary: #596273;
+  --color-text-muted: #808999;
+
+  /* Borders */
+  --color-border: #D9DDE6;
+  --color-border-strong: #C5CBD7;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(30, 42, 65, 0.04);
+  --shadow-sm: 0 2px 6px rgba(30, 42, 65, 0.05);
+  --shadow-md: 0 6px 18px rgba(30, 42, 65, 0.07);
+}
+
+
+/* ============================================
+   DARK MODE — CHARCOAL + MUTED COBALT
+============================================ */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Core surfaces */
+  --color-bg-surface: #10131B;
+  --color-bg-page: #10131B;
+  --color-bg-card: #171D29;
+  --color-bg-subtle: #202A3A;
+  --color-bg-hover: #29364B;
+
+  /* Brand — Soft Cobalt Blue */
+  --color-primary: #91A7DE;
+  --color-primary-dark: #7690CB;
+  --color-primary-soft: #27344D;
+  --color-primary-border: #465979;
+
+  /* Information */
+  --color-info: #8EAFE8;
+  --color-info-soft: #24334B;
+  --color-info-border: #405878;
+
+  /* Warning */
+  --color-warning: #F2C36C;
+  --color-warning-dark: #D7A94F;
+  --color-warning-soft: #393020;
+  --color-warning-border: #65502C;
+
+  /* Critical */
+  --color-critical: #FF7881;
+  --color-critical-dark: #E65D68;
+  --color-critical-soft: #3A222B;
+  --color-critical-border: #69404A;
+
+  /* Normal / neutral status */
+  --color-success: #43C7A5;
+  --color-neutral-soft: #293343;
+  --color-neutral-text: #BCC6D7;
+
+  /* Typography */
+  --color-text-primary: #F3F5FA;
+  --color-text-secondary: #B5C0D0;
+  --color-text-muted: #8995A8;
+
+  /* Borders */
+  --color-border: #35435B;
+  --color-border-strong: #495A75;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.18);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.22);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.28);
+}
+
+
+/* ============================================
+   TYPOGRAPHY — PRESERVED
+============================================ */
+
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, sans-serif;
+
+  --font-display: 'Space Grotesk', 'Inter',
+    -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --font-mono: ui-monospace, 'SFMono-Regular',
+    Menlo, Consolas, monospace;
+
+
+  /* Spacing System — 8px base */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+
+  /* Radii — preserved */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-card: 14px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+
+
+  /* Layout dimensions — preserved */
+  --sidebar-width: 248px;
+  --sidebar-collapsed-width: 76px;
+  --topbar-height: 68px;
+}
+
+
+/* ============================================
+   GLOBAL THEME TRANSITION
+============================================ */
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background-color: var(--color-bg-page);
+  color: var(--color-text-primary);
+
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}

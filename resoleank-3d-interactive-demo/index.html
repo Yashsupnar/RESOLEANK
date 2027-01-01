@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RESOLEANK · 3D Pipeline Schematic Demo</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --page:#0d1421; --surface:#141e2d; --surface-2:#19263a; --surface-3:#21334c;
+    --text:#edf4ff; --muted:#9eafc7; --faint:#73849d; --border:#2d405a;
+    --blue:#4d91ff; --cyan:#31d8ed; --teal:#26c4a5; --amber:#f3b94e; --red:#f06a78;
+    --grid:rgba(126,165,207,.10); --zone:rgba(23,43,66,.78); --zone-border:rgba(110,153,195,.34);
+    --pipe-shadow:#07101c; --pipe-core:#32617e; --pipe-highlight:rgba(220,250,255,.72);
+    --panel-shadow:0 18px 50px rgba(0,0,0,.24);
+  }
+  [data-theme="light"] {
+    color-scheme:light;
+    --page:#f2f4f8; --surface:#fffefa; --surface-2:#f5f7fb; --surface-3:#e9eff8;
+    --text:#172338; --muted:#58677c; --faint:#77869a; --border:#d7dfeb;
+    --blue:#527ec4; --cyan:#0aaec9; --teal:#16aa91; --amber:#cb8c19; --red:#d74e60;
+    --grid:rgba(66,103,151,.10); --zone:rgba(227,237,249,.82); --zone-border:rgba(94,130,175,.34);
+    --pipe-shadow:#a8b7c9; --pipe-core:#7da6c7; --pipe-highlight:rgba(255,255,255,.95);
+    --panel-shadow:0 14px 35px rgba(36,59,92,.08);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .35s,color .35s}
+  button{font:inherit}
+  .app{min-height:100vh;display:grid;grid-template-columns:220px minmax(0,1fr);grid-template-rows:68px 1fr}
+  .topbar{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 26px;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.02em}
+  .brand-mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#1d9ac3,#3f65c9);color:white;box-shadow:0 0 20px rgba(49,216,237,.22)}
+  .brand small{display:block;color:var(--muted);font-size:8px;letter-spacing:.13em;font-weight:700;margin-top:2px}
+  .top-actions{display:flex;align-items:center;gap:10px}
+  .pill,.control{border:1px solid var(--border);background:var(--surface-2);color:var(--text);border-radius:11px;padding:8px 12px}
+  .control{cursor:pointer;transition:.2s}
+  .control:hover{border-color:var(--blue);transform:translateY(-1px)}
+  .theme-toggle{width:70px;height:36px;border-radius:30px;padding:3px;display:flex;align-items:center;justify-content:flex-start;background:linear-gradient(120deg,#243958,#405e88);border:1px solid #55719a;cursor:pointer}
+  [data-theme="light"] .theme-toggle{justify-content:flex-end;background:linear-gradient(120deg,#cfdef3,#e9e1c5);border-color:#c4d1e2}
+  .theme-knob{width:28px;height:28px;border-radius:50%;background:#e8f2ff;color:#385b8f;display:grid;place-items:center;box-shadow:0 2px 8px #07101c66;font-size:16px;transition:transform .35s}
+  [data-theme="light"] .theme-knob{background:#fff2c4;color:#b77d1e}
+  .sidebar{background:var(--surface);border-right:1px solid var(--border);padding:22px 13px;display:flex;flex-direction:column;gap:8px}
+  .nav-label{font-size:10px;letter-spacing:.12em;color:var(--faint);font-weight:800;padding:9px 10px}
+  .nav-item{padding:11px 12px;border-radius:10px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:11px}
+  .nav-item.active{background:linear-gradient(100deg,rgba(58,123,216,.30),rgba(39,199,222,.10));color:var(--text);border:1px solid rgba(74,148,231,.34)}
+  .nav-icon{width:18px;text-align:center;color:var(--cyan)}
+  main{padding:25px;min-width:0;max-width:1600px;width:100%;margin:0 auto}
+  .page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
+  .crumb{color:var(--muted);font-size:11px;margin-bottom:4px}
+  h1{font-size:25px;line-height:1.15;margin:0;letter-spacing:-.035em}
+  .eyebrow{color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:.14em}
+  .hero{position:relative;overflow:hidden;border:1px solid var(--border);border-radius:18px;background:linear-gradient(115deg,var(--surface-2),var(--surface) 60%,rgba(25,81,125,.28));padding:20px 22px;margin-bottom:17px;box-shadow:var(--panel-shadow)}
+  .hero:after{content:"";position:absolute;right:-4%;top:-90%;width:52%;height:270%;background:radial-gradient(ellipse,rgba(30,178,218,.18),transparent 65%);pointer-events:none}
+  .hero-row{display:flex;align-items:center;gap:15px;position:relative;z-index:1}
+  .hero-icon{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#0e557e,#1d8fb2);color:#c9faff;font-size:25px;box-shadow:0 0 26px rgba(36,206,234,.20)}
+  .hero h2{font-size:21px;margin:0 0 3px}.hero p{margin:0;color:var(--muted);font-size:11px;letter-spacing:.16em;font-weight:700}
+  .hero-status{margin-left:auto;border:1px solid rgba(38,196,165,.4);border-radius:30px;padding:8px 13px;color:#4ae0b7;background:rgba(22,170,145,.10);font-weight:700;font-size:11px;white-space:nowrap}
+  .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:17px}
+  .metric{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;box-shadow:var(--panel-shadow);min-width:0}
+  .metric span{display:block;color:var(--muted);font-size:11px;font-weight:600}.metric strong{display:block;font-size:24px;letter-spacing:-.03em;margin-top:5px}.metric small{color:var(--faint);font-size:10px}
+  .status-warning{color:var(--amber)!important}
+  .schematic-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:var(--panel-shadow)}
+  .card-head{padding:17px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--border)}
+  .card-head h2{font-size:16px;margin:0}.card-head p{font-size:11px;color:var(--muted);margin:4px 0 0}
+  .head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .live-indicator{font-size:10px;color:#4adbb4;font-weight:800;display:flex;align-items:center;gap:7px}.live-indicator i{width:7px;height:7px;background:#35d4a7;border-radius:50%;box-shadow:0 0 10px #35d4a7;display:inline-block}
+  .canvas-wrap{padding:16px 18px 10px;background:radial-gradient(ellipse at 50% 15%,rgba(42,125,181,.10),transparent 65%)}
+  .schematic-svg{display:block;width:100%;height:auto;min-height:290px;overflow:visible}
+  .zone{fill:var(--zone);stroke:var(--zone-border);stroke-dasharray:5 5;stroke-width:1.3}
+  .zone-title{font-size:11px;font-weight:800;fill:var(--muted);letter-spacing:.04em}
+  .grid-line{stroke:var(--grid);stroke-width:1}
+  .pipe-hit{stroke:transparent;stroke-width:30;fill:none;cursor:pointer;pointer-events:stroke}
+  .pipe-shadow{stroke:var(--pipe-shadow);stroke-width:22;stroke-linecap:round;fill:none;opacity:.95}
+  .pipe-body{stroke:url(#pipeMetal);stroke-width:17;stroke-linecap:round;fill:none;filter:url(#pipeShadow)}
+  .pipe-inner{stroke:var(--edge-color);stroke-width:8;stroke-linecap:round;fill:none}
+  .pipe-highlight{stroke:var(--pipe-highlight);stroke-width:2.5;stroke-linecap:round;fill:none;opacity:.68}
+  .flow-line{stroke:#d8ffff;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:2 17;fill:none;filter:url(#cyanGlow);opacity:.98;animation:flow 2.7s linear infinite;pointer-events:none}
+  .flow-line.slow{animation-duration:4.2s}.flow-line.fast{animation-duration:1.9s}
+  .pipe-group{cursor:pointer;outline:none}.pipe-group:hover .pipe-body{stroke-width:21}.pipe-group.selected .pipe-body{stroke-width:23;filter:url(#pipeStrongGlow)}.pipe-group.selected .pipe-highlight{opacity:1;stroke-width:3.5}.pipe-group:focus-visible .pipe-hit{stroke:rgba(85,190,255,.35)}
+  @keyframes flow{to{stroke-dashoffset:-76}}
+  .junction-shadow{fill:var(--pipe-shadow);opacity:.9}.junction-ring{fill:url(#nodeMetal);stroke:#d5f8ff;stroke-width:2}.junction-core{fill:#e7ffff;filter:url(#cyanGlow)}.junction-label{fill:var(--text);font-size:9px;font-weight:900;text-anchor:middle;dominant-baseline:middle}
+  .sensor{stroke:#dffaff;stroke-width:2;filter:url(#cyanGlow)}.sensor-label{fill:var(--muted);font-size:9px;font-weight:700;text-anchor:middle}
+  .valve{fill:url(#valveMetal);stroke:#deefff;stroke-width:1.4;filter:url(#pipeShadow)}
+  .schematic-bottom{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 20px;border-top:1px solid var(--border);flex-wrap:wrap}
+  .legend{display:flex;gap:17px;flex-wrap:wrap;color:var(--muted);font-size:10px;font-weight:600}.legend-item{display:flex;align-items:center;gap:7px}.legend-dot{width:9px;height:9px;border-radius:50%}
+  .details{margin:0 18px 16px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2);padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+  .details strong{font-size:12px}.details span{font-size:11px;color:var(--muted)}.detail-code{font-family:ui-monospace,monospace;color:var(--cyan)!important;font-weight:800;margin-right:8px}.status-badge{border-radius:30px;padding:5px 10px;font-size:10px;font-weight:800;border:1px solid currentColor}
+  .status-normal{color:var(--teal);background:rgba(38,196,165,.09)}.status-suspected{color:var(--amber);background:rgba(243,185,78,.09)}.status-critical{color:var(--red);background:rgba(240,106,120,.09)}
+  .bottom-note{padding:12px 3px 0;color:var(--faint);font-size:10px;text-align:right}
+  @media(max-width:900px){.app{grid-template-columns:70px minmax(0,1fr)}.sidebar{padding:18px 8px}.nav-label{font-size:0}.nav-item{justify-content:center;padding:12px 5px;font-size:0}.nav-icon{font-size:17px}.brand-text{display:none}.brand{justify-content:center}.topbar{padding:0 16px}main{padding:18px}.hero-status{display:none}}
+  @media(max-width:620px){.app{grid-template-columns:1fr;grid-template-rows:60px auto 1fr}.topbar{grid-column:1;padding:0 12px}.sidebar{display:none}main{grid-column:1;padding:13px}.page-head h1{font-size:21px}.metrics{grid-template-columns:1fr}.metric{padding:11px 13px}.hero{padding:15px}.hero h2{font-size:17px}.hero-icon{width:43px;height:43px}.card-head{align-items:flex-start;flex-direction:column}.canvas-wrap{padding:8px 4px}.schematic-svg{min-height:220px}.schematic-bottom{padding:12px}.details{margin:0 9px 10px}}
+  @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body data-theme="dark">
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">⌁</div><div>RESOLEANK<small>INTELLIGENT UNDERGROUND PIPELINE MONITORING</small></div></div>
+    <div class="top-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Switch theme"><span class="theme-knob" id="themeKnob">☾</span></button>
+      <span class="pill">● <span style="color:var(--muted)">Operator preview</span></span>
+    </div>
+  </header>
+  <aside class="sidebar">
+    <div class="nav-label">OPERATIONS</div>
+    <div class="nav-item"><span class="nav-icon">▦</span>Overview</div>
+    <div class="nav-item"><span class="nav-icon">⌖</span>GIS Pipeline Map</div>
+    <div class="nav-item active"><span class="nav-icon">∿</span>Sensor Monitoring</div>
+    <div class="nav-item"><span class="nav-icon">⬡</span>Leak Detection</div>
+    <div class="nav-item"><span class="nav-icon">▣</span>Rover Inspection</div>
+    <div class="nav-item"><span class="nav-icon">▤</span>Inspection Reports</div>
+    <div class="nav-item"><span class="nav-icon">⚒</span>Maintenance</div>
+    <div class="nav-item"><span class="nav-icon">⚙</span>Settings</div>
+  </aside>
+  <main>
+    <div class="page-head"><div><div class="crumb">RESOLEANK　›　Operations　›　GIS Pipeline Map</div><h1>3D Pipeline Network</h1></div><div class="eyebrow">INTERACTIVE SCHEMATIC PREVIEW</div></div>
+    <section class="hero"><div class="hero-row"><div class="hero-icon">≈</div><div><h2>Underground Network <span style="color:var(--cyan)">Explorer</span></h2><p>3D-INSPIRED PIPELINE TOPOLOGY · FLOW VISUALIZATION</p></div><div class="hero-status">● FLOW ANIMATION ACTIVE</div></div></section>
+    <section class="metrics">
+      <div class="metric"><span>Mapped Network</span><strong>1.38 km</strong><small>8 mapped segments · Demo layout</small></div>
+      <div class="metric"><span>Selected Segment</span><strong id="selectedMetric">PL-C1</strong><small id="selectedMetricStatus">Critical status · preview</small></div>
+      <div class="metric"><span>Flow Visualization</span><strong id="flowState">Active</strong><small>Visual effect only · not live telemetry</small></div>
+    </section>
+    <section class="schematic-card">
+      <div class="card-head"><div><h2>Pipeline Network Schematic</h2><p>Click or focus a pipe segment to inspect it. Pipe geometry and segment IDs follow the supplied schematic.</p></div><div class="head-actions"><span class="live-indicator"><i></i> FLOW PREVIEW</span><button class="control" id="flowToggle">Pause flow</button><button class="control" id="resetSelection">Reset selection</button></div></div>
+      <div class="canvas-wrap">
+        <svg class="schematic-svg" viewBox="0 0 760 300" role="group" aria-label="Interactive 3D-inspired pipeline schematic">
+          <defs>
+            <linearGradient id="pipeMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7fbff"/><stop offset=".12" stop-color="#7dc8df"/><stop offset=".35" stop-color="#276d91"/><stop offset=".7" stop-color="#16435f"/><stop offset="1" stop-color="#071d31"/></linearGradient>
+            <linearGradient id="nodeMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efffff"/><stop offset=".35" stop-color="#62cce5"/><stop offset="1" stop-color="#15517c"/></linearGradient>
+            <linearGradient id="valveMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#9fb9d3"/><stop offset="1" stop-color="#39536d"/></linearGradient>
+            <linearGradient id="gridFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b97c4" stop-opacity=".20"/><stop offset="1" stop-color="#2b97c4" stop-opacity="0"/></linearGradient>
+            <pattern id="engineeringGrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern>
+            <filter id="pipeShadow" x="-40%" y="-80%" width="180%" height="260%"><feGaussianBlur stdDeviation="3"/></filter>
+            <filter id="pipeStrongGlow" x="-60%" y="-100%" width="220%" height="300%"><feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="cyanGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <rect width="760" height="300" rx="12" fill="url(#engineeringGrid)"/>
+          <rect x="0" y="0" width="760" height="300" fill="url(#gridFade)" opacity=".25"/>
+          <g>
+            <rect class="zone" x="36" y="25" width="192" height="245" rx="12"/><text class="zone-title" x="50" y="46">ZONE A · INTAKE</text>
+            <rect class="zone" x="248" y="25" width="170" height="245" rx="12"/><text class="zone-title" x="262" y="46">ZONE B · CENTRAL</text>
+            <rect class="zone" x="438" y="25" width="170" height="245" rx="12"/><text class="zone-title" x="452" y="46">ZONE C · SOUTH</text>
+            <rect class="zone" x="626" y="25" width="112" height="245" rx="12"/><text class="zone-title" x="638" y="46">ZONE D · EAST</text>
+          </g>
+          <g id="edges"></g>
+          <g id="valves">
+            <g transform="translate(185 150)"><path class="valve" d="M-9 -9L0 0L-9 9ZM9 -9L0 0L9 9Z"/></g>
+            <g transform="translate(380 150)"><path class="valve" d="M-9 -9L0 0L-9 9ZM9 -9L0 0L9 9Z"/></g>
+            <g transform="translate(565 150)"><path class="valve" d="M-9 -9L0 0L-9 9ZM9 -9L0 0L9 9Z"/></g>
+            <g transform="translate(330 200) rotate(90)"><path class="valve" d="M-9 -9L0 0L-9 9ZM9 -9L0 0L9 9Z"/></g>
+          </g>
+          <g id="sensors">
+            <g transform="translate(145 150)"><circle class="sensor" r="8" fill="#2cb8e6"/><circle r="3" fill="#eaffff"/><text class="sensor-label" y="23">FL-A1</text></g>
+            <g transform="translate(295 150)"><circle class="sensor" r="8" fill="#2cb8e6"/><circle r="3" fill="#eaffff"/><text class="sensor-label" y="23">FL-B1</text></g>
+            <g transform="translate(480 150)"><circle class="sensor" r="8" fill="#2cb8e6"/><circle r="3" fill="#eaffff"/><text class="sensor-label" y="23">FL-C1</text></g>
+            <g transform="translate(660 118)"><circle r="8" fill="#61758c" stroke="#d9e7f3" stroke-width="2"/><text class="sensor-label" y="23">VM-D1</text></g>
+          </g>
+          <g id="junctions">
+            <g transform="translate(60 150)"><ellipse class="junction-shadow" cx="2" cy="7" rx="14" ry="7"/><circle class="junction-ring" r="11"/><circle class="junction-core" r="3.3"/><text class="junction-label" y=".5">IN</text></g>
+            <g transform="translate(240 150)"><ellipse class="junction-shadow" cx="2" cy="7" rx="14" ry="7"/><circle class="junction-ring" r="11"/><circle class="junction-core" r="3.3"/><text class="junction-label" y=".5">J1</text></g>
+            <g transform="translate(430 150)"><ellipse class="junction-shadow" cx="2" cy="7" rx="14" ry="7"/><circle class="junction-ring" r="11"/><circle class="junction-core" r="3.3"/><text class="junction-label" y=".5">J2</text></g>
+            <g transform="translate(620 150)"><ellipse class="junction-shadow" cx="2" cy="7" rx="14" ry="7"/><circle class="junction-ring" r="11"/><circle class="junction-core" r="3.3"/><text class="junction-label" y=".5">J3</text></g>
+          </g>
+          <g fill="var(--muted)" font-size="9" font-weight="700"><text x="687" y="98">OUTLET</text></g>
+        </svg>
+      </div>
+      <div class="details"><div><strong class="detail-code" id="detailCode">PL-C1</strong><strong id="detailName">South Feeder Line</strong><br><span id="detailDescription">Zone C · South Industrial · 190 m · Ø150 mm Ductile Iron</span></div><span class="status-badge status-critical" id="detailStatus">CRITICAL</span></div>
+      <div class="schematic-bottom"><div class="legend"><span class="legend-item"><i class="legend-dot" style="background:var(--teal)"></i>Normal</span><span class="legend-item"><i class="legend-dot" style="background:var(--amber)"></i>Suspected</span><span class="legend-item"><i class="legend-dot" style="background:var(--red)"></i>Critical</span><span class="legend-item"><i class="legend-dot" style="background:#2cb8e6"></i>Sensor node</span><span class="legend-item">◉ Junction / Valve</span></div><span class="eyebrow">DEMO SCHEMATIC</span></div>
+    </section>
+    <div class="bottom-note">Standalone visual preview · illustrative status colouring · does not connect to live hardware</div>
+  </main>
+</div>
+<script>
+(() => {
+  const edges = [
+    {code:'PL-A1',x1:60,y1:150,x2:240,y2:150,status:'normal',name:'Intake Main',zone:'Zone A · Intake'},
+    {code:'PL-A2',x1:120,y1:150,x2:120,y2:82,status:'normal',name:'Intake Branch',zone:'Zone A · Intake'},
+    {code:'PL-B1',x1:240,y1:150,x2:430,y2:150,status:'suspected',name:'Central Transfer Line',zone:'Zone B · Central'},
+    {code:'PL-B2',x1:330,y1:150,x2:330,y2:245,status:'normal',name:'Central Branch',zone:'Zone B · Central'},
+    {code:'PL-C1',x1:430,y1:150,x2:620,y2:150,status:'critical',name:'South Feeder Line',zone:'Zone C · South'},
+    {code:'PL-C2',x1:520,y1:150,x2:520,y2:248,status:'normal',name:'South Branch',zone:'Zone C · South'},
+    {code:'PL-D1',x1:620,y1:150,x2:700,y2:92,status:'normal',name:'East Outlet Upper',zone:'Zone D · East'},
+    {code:'PL-D2',x1:620,y1:150,x2:710,y2:220,status:'normal',name:'East Outlet Lower',zone:'Zone D · East'},
+  ];
+  const colors = {normal:'#26c4a5',suspected:'#f3b94e',critical:'#f06a78'};
+  const edgesRoot = document.getElementById('edges');
+  let selected = 'PL-C1';
+  let flowRunning = true;
+  function renderEdges(){
+    edgesRoot.innerHTML = edges.map(e => {
+      const d = `M ${e.x1} ${e.y1} L ${e.x2} ${e.y2}`;
+      const c = colors[e.status];
+      const active = e.code === selected;
+      const flowClass = e.code === 'PL-C1' ? 'fast' : (e.code === 'PL-B1' ? 'slow' : '');
+      return `<g class="pipe-group ${active?'selected':''}" data-code="${e.code}" tabindex="0" role="button" aria-label="Select ${e.code}, ${e.status}">
+        <path class="pipe-shadow" d="${d}" transform="translate(0 5)"/>
+        <path class="pipe-body" d="${d}"/>
+        <path class="pipe-inner" d="${d}" style="--edge-color:${c}" stroke="${c}"/>
+        <path class="pipe-highlight" d="${d}" transform="translate(0 -2)"/>
+        <path class="flow-line ${flowClass}" d="${d}"/>
+        <path class="pipe-hit" d="${d}"/>
+        <text x="${(e.x1+e.x2)/2 + (e.x1===e.x2?13:0)}" y="${(e.y1+e.y2)/2 + (e.y1===e.y2?0:-17)}" fill="var(--text)" font-size="10" font-weight="800" text-anchor="${e.x1===e.x2?'start':'middle'}" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;pointer-events:none">${e.code}</text>
+      </g>`;
+    }).join('');
+    edgesRoot.querySelectorAll('.pipe-group').forEach(g => {
+      const choose = () => select(g.dataset.code);
+      g.addEventListener('click', choose);
+      g.addEventListener('keydown', ev => {if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();choose();}});
+    });
+    edgesRoot.querySelectorAll('.flow-line').forEach(line => line.style.animationPlayState = flowRunning ? 'running' : 'paused');
+  }
+  function select(code){
+    const e = edges.find(x=>x.code===code); if(!e) return; selected=code; renderEdges();
+    document.getElementById('detailCode').textContent=e.code;
+    document.getElementById('detailName').textContent=e.name;
+    const desc = e.code==='PL-C1' ? 'South Industrial · 190 m · Ø150 mm Ductile Iron' : `${e.zone} · schematic segment · dimensions not specified in this preview`;
+    document.getElementById('detailDescription').textContent=desc;
+    const badge=document.getElementById('detailStatus'); badge.textContent=e.status.toUpperCase(); badge.className=`status-badge status-${e.status}`;
+    document.getElementById('selectedMetric').textContent=e.code;
+    document.getElementById('selectedMetricStatus').textContent=`${e.status} status · illustrative preview`;
+  }
+  document.getElementById('flowToggle').addEventListener('click', ev=>{
+    flowRunning=!flowRunning;
+    edgesRoot.querySelectorAll('.flow-line').forEach(line=>line.style.animationPlayState=flowRunning?'running':'paused');
+    ev.currentTarget.textContent=flowRunning?'Pause flow':'Resume flow';
+    document.getElementById('flowState').textContent=flowRunning?'Active':'Paused';
+  });
+  document.getElementById('resetSelection').addEventListener('click',()=>select('PL-C1'));
+  document.getElementById('themeToggle').addEventListener('click',()=>{
+    const body=document.body; const light=body.dataset.theme!=='light'; body.dataset.theme=light?'light':'dark';
+    document.getElementById('themeKnob').textContent=light?'☀':'☾';
+  });
+  renderEdges(); select(selected);
+})();
+</script>
+</body>
+</html>

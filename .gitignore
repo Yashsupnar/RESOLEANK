@@ -1,0 +1,34 @@
+﻿node_modules/
+dist/
+build/
+coverage/
+.vite/
+.firebase/
+*.log
+
+.env
+.env.*
+!.env.example
+!.env.template
+
+**/serviceAccount*.json
+**/firebase-adminsdk*.json
+**/*service-account*.json
+**/secrets/
+**/credentials/
+
+*.pem
+*.key
+*.p12
+*.pfx
+
+.DS_Store
+Thumbs.db
+
+# Local source backups
+**/src-backup-*/
+**/replacement-src/
+**/cleaned-source/
+
+# Local source ZIP archives
+*.zip

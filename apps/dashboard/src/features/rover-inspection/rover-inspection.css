@@ -1,0 +1,122 @@
+/* =========================================
+   RESOLEANK ROVER INSPECTION LAYOUT
+========================================= */
+
+.rover-inspection-page {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Larger camera area beside checklist */
+.rover-camera-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
+    gap: 16px;
+    align-items: stretch;
+}
+
+/* Large camera viewing area */
+.rover-preview--large {
+    width: 100%;
+    min-height: 450px;
+    aspect-ratio: 16 / 9;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Camera placeholder content */
+.rover-camera-placeholder {
+    width: 100%;
+    min-height: 400px;
+    padding: 24px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+
+    text-align: center;
+}
+
+.rover-camera-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    border-radius: 18px;
+    background: var(--color-bg-subtle);
+    border: 1px solid var(--color-border);
+}
+
+.rover-camera-description {
+    max-width: 360px;
+    color: var(--color-text-secondary);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Checklist */
+.rover-checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.rover-checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 10px;
+    background: var(--color-bg-page);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-primary);
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.rover-checklist-icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+/* Tablet layout */
+@media (max-width: 1050px) {
+    .rover-camera-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rover-preview--large {
+        min-height: 380px;
+    }
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    .rover-inspection-page {
+        gap: 14px;
+    }
+
+    .rover-preview--large {
+        min-height: 260px;
+        aspect-ratio: 4 / 3;
+    }
+
+    .rover-camera-placeholder {
+        min-height: 240px;
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .rover-camera-icon {
+        width: 60px;
+        height: 60px;
+    }
+}
